@@ -1,0 +1,163 @@
+﻿<Window x:Class="CryptoCoinMonitor.DataViewerDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="历史数据查看器" 
+        Height="600" 
+        Width="900"
+        WindowStartupLocation="CenterOwner"
+        Background="#FF1A1A2E">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="TextPrimary" Color="White"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#FFA0A0A0"/>
+        <SolidColorBrush x:Key="CardBackground" Color="#14FFFFFF"/>
+        <SolidColorBrush x:Key="CardBorder" Color="#1AFFFFFF"/>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 标题 -->
+        <TextBlock Grid.Row="0" 
+                   Text="📊 历史价格数据" 
+                   FontSize="24" 
+                   FontWeight="Bold" 
+                   Foreground="White"
+                   Margin="0,0,0,20"/>
+
+        <!-- 控制面板 -->
+        <Grid Grid.Row="1" Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 月份选择 -->
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="0,0,20,0">
+                <TextBlock Text="选择月份:" Foreground="White" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <ComboBox x:Name="MonthComboBox" 
+                         Width="150" 
+                         Height="30"
+                         Background="#20FFFFFF"
+                         Foreground="White"
+                         BorderBrush="Transparent"
+                         SelectionChanged="MonthComboBox_SelectionChanged"/>
+            </StackPanel>
+
+            <!-- 币种选择 -->
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,0,20,0">
+                <TextBlock Text="币种:" Foreground="White" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <ComboBox x:Name="CoinComboBox" 
+                         Width="100" 
+                         Height="30"
+                         Background="#20FFFFFF"
+                         Foreground="White"
+                         BorderBrush="Transparent"
+                         SelectionChanged="CoinComboBox_SelectionChanged">
+                    <ComboBoxItem Content="BTC" IsSelected="True"/>
+                    <ComboBoxItem Content="ETH"/>
+                </ComboBox>
+            </StackPanel>
+
+            <!-- 统计信息 -->
+            <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Center">
+                <Border Background="{StaticResource CardBackground}" 
+                        CornerRadius="8" 
+                        Padding="15,8" 
+                        Margin="0,0,10,0">
+                    <StackPanel>
+                        <TextBlock Text="数据条数" FontSize="10" Foreground="{StaticResource TextSecondary}"/>
+                        <TextBlock x:Name="RecordCountText" Text="0" FontSize="16" FontWeight="Bold" Foreground="White"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="{StaticResource CardBackground}" 
+                        CornerRadius="8" 
+                        Padding="15,8" 
+                        Margin="0,0,10,0">
+                    <StackPanel>
+                        <TextBlock Text="最高价" FontSize="10" Foreground="{StaticResource TextSecondary}"/>
+                        <TextBlock x:Name="HighPriceText" Text="--" FontSize="16" FontWeight="Bold" Foreground="#FF28A745"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="{StaticResource CardBackground}" 
+                        CornerRadius="8" 
+                        Padding="15,8" 
+                        Margin="0,0,10,0">
+                    <StackPanel>
+                        <TextBlock Text="最低价" FontSize="10" Foreground="{StaticResource TextSecondary}"/>
+                        <TextBlock x:Name="LowPriceText" Text="--" FontSize="16" FontWeight="Bold" Foreground="#FFDC3545"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="{StaticResource CardBackground}" 
+                        CornerRadius="8" 
+                        Padding="15,8">
+                    <StackPanel>
+                        <TextBlock Text="平均价" FontSize="10" Foreground="{StaticResource TextSecondary}"/>
+                        <TextBlock x:Name="AvgPriceText" Text="--" FontSize="16" FontWeight="Bold" Foreground="#FF17A2B8"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 操作按钮 -->
+            <StackPanel Grid.Column="3" Orientation="Horizontal">
+                <Button x:Name="OpenFolderButton" 
+                        Content="📁 打开文件夹" 
+                        Width="110" 
+                        Height="35"
+                        Background="#FF6C757D"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="OpenFolderButton_Click"
+                        Margin="0,0,10,0"/>
+                <Button x:Name="ExportButton" 
+                        Content="📥 导出汇总" 
+                        Width="110" 
+                        Height="35"
+                        Background="#FF764BA2"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="ExportButton_Click"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- 数据表格 -->
+        <Border Grid.Row="2" 
+                Background="{StaticResource CardBackground}" 
+                BorderBrush="{StaticResource CardBorder}" 
+                BorderThickness="1"
+                CornerRadius="10">
+            <DataGrid x:Name="DataGrid" 
+                     AutoGenerateColumns="True"
+                     Background="Transparent"
+                     Foreground="White"
+                     BorderThickness="0"
+                     IsReadOnly="True"
+                     HeadersVisibility="Column"
+                     RowBackground="#10FFFFFF"
+                     AlternatingRowBackground="#05FFFFFF">
+                <DataGrid.Resources>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#20FFFFFF"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                        <Setter Property="Padding" Value="10,5"/>
+                    </Style>
+                    <Style TargetType="DataGridCell">
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="Padding" Value="10,3"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                    </Style>
+                </DataGrid.Resources>
+            </DataGrid>
+        </Border>
+    </Grid>
+</Window>

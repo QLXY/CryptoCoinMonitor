@@ -1,0 +1,243 @@
+﻿<Window x:Class="CryptoCoinMonitor.SettingsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="API设置" 
+        Height="600" 
+        Width="800"
+        WindowStartupLocation="CenterOwner"
+        Background="#FF1A1A2E"
+        ResizeMode="CanResize">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="TextPrimary" Color="White"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#FFA0A0A0"/>
+        <SolidColorBrush x:Key="CardBackground" Color="#14FFFFFF"/>
+        <SolidColorBrush x:Key="CardBorder" Color="#1AFFFFFF"/>
+        <SolidColorBrush x:Key="SuccessGreen" Color="#FF28A745"/>
+        <SolidColorBrush x:Key="DangerRed" Color="#FFDC3545"/>
+        <SolidColorBrush x:Key="ButtonPurple" Color="#FF764BA2"/>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 标题 -->
+        <TextBlock Grid.Row="0" 
+                   Text="⚙ API配置管理" 
+                   FontSize="24" 
+                   FontWeight="Bold" 
+                   Foreground="White"
+                   Margin="0,0,0,20"/>
+
+        <!-- 工具栏 -->
+        <Grid Grid.Row="1" Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Horizontal">
+                <Button x:Name="AddButton" 
+                        Content="➕ 添加" 
+                        Width="100" 
+                        Height="35"
+                        Background="#FF28A745"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="AddButton_Click"
+                        Margin="0,0,10,0"/>
+                <Button x:Name="DeleteButton" 
+                        Content="🗑 删除" 
+                        Width="100" 
+                        Height="35"
+                        Background="#FFDC3545"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="DeleteButton_Click"
+                        Margin="0,0,10,0"/>
+                <Button x:Name="TestButton" 
+                        Content="🔍 测试选中" 
+                        Width="110" 
+                        Height="35"
+                        Background="#FF17A2B8"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="TestButton_Click"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button x:Name="ResetButton" 
+                        Content="🔄 恢复默认" 
+                        Width="110" 
+                        Height="35"
+                        Background="#FF6C757D"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="ResetButton_Click"
+                        Margin="0,0,10,0"/>
+                <Button x:Name="SaveButton" 
+                        Content="💾 保存" 
+                        Width="100" 
+                        Height="35"
+                        Background="#FF764BA2"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="SaveButton_Click"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- API列表 -->
+        <Border Grid.Row="2" 
+                Background="{StaticResource CardBackground}" 
+                BorderBrush="{StaticResource CardBorder}" 
+                BorderThickness="1"
+                CornerRadius="10"
+                Padding="15">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <ListBox x:Name="ApiListBox" 
+                         Grid.Row="0"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         Foreground="White"
+                         SelectionChanged="ApiListBox_SelectionChanged"
+                         FontSize="14">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="Foreground" Value="White"/>
+                            <Setter Property="Padding" Value="10,8"/>
+                            <Setter Property="Margin" Value="0,2"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Border Background="{TemplateBinding Background}"
+                                                CornerRadius="5"
+                                                Padding="{TemplateBinding Padding}">
+                                            <ContentPresenter/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter Property="Background" Value="#30FFFFFF"/>
+                                            </Trigger>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="#20FFFFFF"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                </ListBox>
+
+                <!-- 编辑区域 -->
+                <Border Grid.Row="1" 
+                        Background="#1A000000" 
+                        CornerRadius="8" 
+                        Padding="15" 
+                        Margin="0,10,0,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- 名称 -->
+                        <TextBlock Grid.Row="0" Grid.Column="0" 
+                                   Text="名称:" 
+                                   Foreground="White" 
+                                   VerticalAlignment="Center" 
+                                   Margin="0,0,10,5"
+                                   Width="80"/>
+                        <TextBox Grid.Row="0" Grid.Column="1" 
+                                 x:Name="NameTextBox" 
+                                 Background="#20FFFFFF" 
+                                 Foreground="White"
+                                 BorderBrush="Transparent"
+                                 Height="30"
+                                 Margin="0,0,0,5"/>
+
+                        <!-- BTC URL -->
+                        <TextBlock Grid.Row="1" Grid.Column="0" 
+                                   Text="BTC URL:" 
+                                   Foreground="White" 
+                                   VerticalAlignment="Center" 
+                                   Margin="0,0,10,5"
+                                   Width="80"/>
+                        <TextBox Grid.Row="1" Grid.Column="1" 
+                                 x:Name="BtcUrlTextBox" 
+                                 Background="#20FFFFFF" 
+                                 Foreground="White"
+                                 BorderBrush="Transparent"
+                                 Height="30"
+                                 Margin="0,0,0,5"/>
+
+                        <!-- ETH URL -->
+                        <TextBlock Grid.Row="2" Grid.Column="0" 
+                                   Text="ETH URL:" 
+                                   Foreground="White" 
+                                   VerticalAlignment="Center" 
+                                   Margin="0,0,10,5"
+                                   Width="80"/>
+                        <TextBox Grid.Row="2" Grid.Column="1" 
+                                 x:Name="EthUrlTextBox" 
+                                 Background="#20FFFFFF" 
+                                 Foreground="White"
+                                 BorderBrush="Transparent"
+                                 Height="30"
+                                 Margin="0,0,0,5"/>
+
+                        <!-- API类型 -->
+                        <TextBlock Grid.Row="3" Grid.Column="0" 
+                                   Text="API类型:" 
+                                   Foreground="White" 
+                                   VerticalAlignment="Center" 
+                                   Margin="0,0,10,5"
+                                   Width="80"/>
+                        <ComboBox Grid.Row="3" Grid.Column="1" 
+                                  x:Name="ApiTypeComboBox" 
+                                  Background="#20FFFFFF" 
+                                  Foreground="White"
+                                  BorderBrush="Transparent"
+                                  Height="30"
+                                  Margin="0,0,0,5">
+                            <ComboBoxItem Content="Simple"/>
+                            <ComboBoxItem Content="CoinGecko"/>
+                            <ComboBoxItem Content="Huobi"/>
+                            <ComboBoxItem Content="Detailed"/>
+                        </ComboBox>
+
+                        <!-- 启用状态 -->
+                        <CheckBox Grid.Row="4" Grid.Column="1" 
+                                  x:Name="EnabledCheckBox" 
+                                  Content="启用此API源" 
+                                  Foreground="White"
+                                  Margin="0,10,0,0"/>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
